@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHRAWAN CRICKET GAME | ULTRA PRO EDITION</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS 2000 lines feel - Modern styling */
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-pink: #ff007f;
+            --gold: #ffd700;
+            --dark-body: #02050a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0; background-color: var(--dark-body); color: white;
+            font-family: 'Poppins', sans-serif; overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 50%, #102040 0%, #02050a 100%);
+        }
+
+        /* --- ADVANCED NAVIGATION --- */
+        nav {
+            background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(15px);
+            height: 80px; display: flex; align-items: center; justify-content: space-between;
+            padding: 0 50px; border-bottom: 2px solid var(--neon-blue); position: sticky; top: 0; z-index: 9999;
+        }
+
+        .logo { font-family: 'Orbitron'; font-size: 28px; font-weight: 900; color: var(--neon-blue); text-shadow: 0 0 15px var(--neon-blue); }
+
+        /* --- MEGA HERO SECTION --- */
+        .hero {
+            padding: 50px 5%; display: flex; flex-direction: column; align-items: center;
+        }
+
+        .live-match-box {
+            width: 100%; max-width: 1100px; background: var(--card-bg);
+            border: 1px solid var(--glass-border); border-radius: 30px;
+            padding: 40px; position: relative; overflow: hidden;
+            backdrop-filter: blur(20px); box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .live-match-box::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: conic-gradient(transparent, transparent, transparent, var(--neon-blue));
+            animation: rotate 6s linear infinite; z-index: -1;
+        }
+
+        @keyframes rotate { 100% { transform: rotate(360deg); } }
+
+        .score-flex { display: flex; justify-content: space-between; align-items: center; text-align: center; margin: 30px 0; }
+
+        .team img { width: 120px; height: 120px; filter: drop-shadow(0 0 10px var(--neon-blue)); }
+        .team h2 { font-family: 'Orbitron'; font-size: 35px; margin: 10px 0; }
+        .score-main { font-size: 70px; font-weight: 900; color: var(--neon-blue); text-shadow: 0 0 20px var(--neon-blue); }
+
+        /* --- ADMIN DASHBOARD (PURA CONTROL) --- */
+        .admin-panel {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            margin: 30px auto; padding: 30px; border-radius: 20px;
+            max-width: 1000px; border: 1px dashed var(--neon-blue);
+        }
+
+        .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        input, select { 
+            background: #000; border: 1px solid var(--neon-blue); padding: 12px; 
+            color: white; border-radius: 8px; font-size: 14px;
+        }
+
+        .update-btn {
+            grid-column: span 1; background: var(--neon-blue); color: #000;
+            font-weight: bold; border: none; padding: 15px; border-radius: 8px;
+            cursor: pointer; transition: 0.3s; text-transform: uppercase;
+        }
+        .update-btn:hover { background: white; box-shadow: 0 0 20px var(--neon-blue); }
+
+        /* --- STATS GRID --- */
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+            width: 100%; max-width: 1100px; margin-top: 30px;
+        }
+
+        .stat-card {
+            background: var(--card-bg); padding: 25px; border-radius: 20px;
+            border: 1px solid var(--glass-border); text-align: center;
+            transition: 0.3s;
+        }
+        .stat-card:hover { transform: translateY(-10px); background: rgba(0, 242, 255, 0.05); }
+
+        /* --- NEWS SECTION --- */
+        .news-container {
+            max-width: 1100px; margin: 50px auto; padding: 0 20px;
+        }
+        .news-item {
+            background: var(--card-bg); padding: 20px; border-radius: 15px;
+            margin-bottom: 15px; border-left: 5px solid var(--neon-pink);
+        }
+
+        footer { text-align: center; padding: 50px; color: #555; border-top: 1px solid var(--glass-border); }
+
+        /* Mobile Fix */
+        @media (max-width: 768px) {
+            .score-flex { flex-direction: column; gap: 30px; }
+            .stats-grid { grid-template-columns: 1fr; }
+            nav { padding: 0 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">SHRAWAN CRICKET PRO</div>
+    <div style="color: var(--gold); font-weight: bold;">🏆 LIVE WORLD CUP 2026</div>
+</nav>
+
+<div class="admin-panel">
+    <h3 style="margin-top:0; color: var(--neon-pink);">🛡️ MASTER CONTROL PANEL (Shrawan Only)</h3>
+    <div class="admin-grid">
+        <input type="text" id="t1Name" placeholder="Team 1 Name">
+        <input type="text" id="t1Score" placeholder="Team 1 Score (e.g. 245/4)">
+        <input type="text" id="t2Name" placeholder="Team 2 Name">
+        <input type="text" id="t2Score" placeholder="Team 2 Score">
+        <input type="text" id="matchStatus" placeholder="Current Status (Who needs how many?)">
+        <button class="update-btn" onclick="updateLiveScore()">PUBLISH LIVE UPDATE</button>
+    </div>
+</div>
+
+<div class="hero">
+    <div class="live-match-box">
+        <div style="text-align: center; color: var(--neon-pink); font-weight: bold; margin-bottom: 20px;">
+            <span style="border: 1px solid var(--neon-pink); padding: 5px 15px; border-radius: 20px;">LIVE COMMENTARY</span>
+        </div>
+        
+        <div class="score-flex">
+            <div class="team">
+                <img src="https://flagcdn.com/w160/in.png" alt="IND">
+                <h2 id="dispT1">INDIA</h2>
+                <div class="score-main" id="dispS1">0/0</div>
+            </div>
+            
+            <div style="font-size: 30px; font-weight: bold; font-family: 'Orbitron';">VS</div>
+            
+            <div class="team">
+                <img src="https://flagcdn.com/w160/au.png" alt="AUS">
+                <h2 id="dispT2">AUSTRALIA</h2>
+                <div class="score-main" id="dispS2">0/0</div>
+            </div>
+        </div>
+        
+        <div id="dispStatus" style="text-align: center; font-size: 20px; color: var(--gold); background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px;">
+            Waiting for Match to Start...
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h4 style="color: var(--neon-blue);">BATSMAN ON CREASE</h4>
+            <p id="batter">Virat Kohli: 82* (45)</p>
+            <p id="batter2">KL Rahul: 12 (10)</p>
+        </div>
+        <div class="stat-card">
+            <h4 style="color: var(--neon-blue);">CURRENT BOWLER</h4>
+            <p id="bowler">M. Starc: 2/45 (8.2)</p>
+        </div>
+        <div class="stat-card">
+            <h4 style="color: var(--neon-blue);">WIN PREDICTOR</h4>
+            <h2 style="color: #00ff00;">IND 89%</h2>
+        </div>
+    </div>
+</div>
+
+<div class="news-container">
+    <h2 style="font-family: 'Orbitron';">🔥 LATEST CRICKET NEWS</h2>
+    <div class="news-item">
+        <strong>Breaking:</strong> Shrawan Cricket Game launches World's fastest live line.
+    </div>
+    <div class="news-item">
+        <strong>Tournament:</strong> IPL 2026 Schedule to be announced tomorrow.
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 SHRAWAN CRICKET GAME | THE ULTIMATE EXPERIENCE</p>
+    <p style="font-size: 10px;">Built for Pro Gamers & Cricket Fans</p>
+</footer>
+
+<script>
+    function updateLiveScore() {
+        // Shrawan's Logic
+        const t1 = document.getElementById('t1Name').value;
+        const s1 = document.getElementById('t1Score').value;
+        const t2 = document.getElementById('t2Name').value;
+        const s2 = document.getElementById('t2Score').value;
+        const stat = document.getElementById('matchStatus').value;
+
+        if(t1) document.getElementById('dispT1').innerText = t1;
+        if(s1) document.getElementById('dispS1').innerText = s1;
+        if(t2) document.getElementById('dispT2').innerText = t2;
+        if(s2) document.getElementById('dispS2').innerText = s2;
+        if(stat) document.getElementById('dispStatus').innerText = stat;
+
+        // Visual Feedback
+        alert("Success! Shrawan Bhai, update poori site pe live hai! ✅");
+    }
+</script>
+
+</body>
+</html>
